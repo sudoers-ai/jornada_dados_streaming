@@ -68,7 +68,7 @@ subir: .liga.lock liga-aviso ## sobe o Kafka, o Postgres e o lab, e prepara os d
 cdc:         ## sobe tambem o Kafka Connect + Debezium (so a etapa 3 precisa)
 	$(DC) --profile cdc up -d
 	@bash scripts/esperar.sh cdc
-	@echo "  Kafka Connect no ar: http://localhost:$$${PORTA_CONNECT:-9622}/connectors"
+	@echo "  Kafka Connect no ar: http://localhost:$${PORTA_CONNECT:-9622}/connectors"
 
 carregar:    ## (re)gera os dados deterministicos (dados/eventos.jsonl)
 	@bash scripts/esperar.sh
