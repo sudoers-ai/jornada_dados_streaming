@@ -1,0 +1,148 @@
+# ==========================================================================
+# Liga Sudoers - Streaming (Real-Time Data Engineering)
+#
+#   kafka      o log distribuido (Apache Kafka em modo KRaft, um no so)
+#   postgres   o banco da loja (origem do CDC) e o destino dos resultados (schema stream)
+#   lab        Python com confluent-kafka: onde o seu produtor e consumidor rodam
+#   connect    Kafka Connect + Debezium (SO a etapa 3 precisa; sobe com: make cdc)
+#
+# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
+# As portas so ficam visiveis na sua maquina (127.0.0.1). Portas 9620-9622.
+# Cabe em 8 GB: o Kafka roda com heap de 512 MB; o Connect (pesado) so sobe
+# quando a etapa de CDC pede.
+# ==========================================================================
+name: jornada_dados_streaming
+
+services:
+
+  kafka:
+    image: apache/kafka:3.9.0
+    container_name: streaming_kafka
+    environment:
+      CLUSTER_ID: liga-sudoers-streaming-0001
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093,EXTERNAL://0.0.0.0:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:${PORTA_KAFKA:-9620}
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_RETENTION_HOURS: 168
+      KAFKA_HEAP_OPTS: -Xmx512m -Xms256m
+      TZ: America/Sao_Paulo
+    ports:
+      - "127.0.0.1:${PORTA_KAFKA:-9620}:9094"
+    volumes:
+      - kafkadata:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+    networks: [streaming_net]
+
+  postgres:
+    image: postgres:16
+    container_name: streaming_postgres
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
+      - -c
+      - max_replication_slots=4
+      - -c
+      - max_wal_senders=4
+    environment:
+      TZ: America/Sao_Paulo
+      POSTGRES_USER: sudoers
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: loja
+    ports:
+      - "127.0.0.1:${PORTA_POSTGRES:-9621}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./carga/ddl.sql:/docker-entrypoint-initdb.d/00_ddl.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U sudoers -d loja"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [streaming_net]
+
+  lab:
+    build: ./lab
+    image: jornada_dados_streaming/lab
+    container_name: streaming_lab
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      TZ: America/Sao_Paulo
+      PYTHONPATH: /app
+      KAFKA_BOOTSTRAP: kafka:9092
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGUSER: sudoers
+      PGPASSWORD: password
+      PGDATABASE: loja
+      CONNECT_URL: http://connect:8083
+    volumes:
+      - ./:/app
+    working_dir: /app
+    command: ["sleep", "infinity"]
+    depends_on:
+      kafka:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import confluent_kafka, psycopg2' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [streaming_net]
+
+  connect:
+    image: debezium/connect:2.7.3.Final
+    container_name: streaming_connect
+    profiles: [cdc]
+    environment:
+      TZ: America/Sao_Paulo
+      BOOTSTRAP_SERVERS: kafka:9092
+      GROUP_ID: streaming-connect
+      CONFIG_STORAGE_TOPIC: connect_configs
+      OFFSET_STORAGE_TOPIC: connect_offsets
+      STATUS_STORAGE_TOPIC: connect_statuses
+      CONFIG_STORAGE_REPLICATION_FACTOR: 1
+      OFFSET_STORAGE_REPLICATION_FACTOR: 1
+      STATUS_STORAGE_REPLICATION_FACTOR: 1
+      KEY_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+      VALUE_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+      CONNECT_KEY_CONVERTER_SCHEMAS_ENABLE: "false"
+      CONNECT_VALUE_CONVERTER_SCHEMAS_ENABLE: "false"
+      KAFKA_HEAP_OPTS: -Xmx512m -Xms256m
+    ports:
+      - "127.0.0.1:${PORTA_CONNECT:-9622}:8083"
+    depends_on:
+      kafka:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8083/ >/dev/null"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+    networks: [streaming_net]
+
+networks:
+  streaming_net:
+    name: jornada_dados_streaming_net
+
+volumes:
+  kafkadata:
+  pgdata:

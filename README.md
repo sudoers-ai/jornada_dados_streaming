@@ -1,0 +1,132 @@
+# Liga Sudoers — Streaming (Real-Time Data Engineering)
+
+> A fraude e descoberta no dia seguinte. A diretoria quer o alerta em segundos.
+
+Nesta disciplina voce monta, do zero, um pipeline de eventos em tempo quase
+real para o e-commerce da Liga Sudoers: o pedido entra num **log distribuido**
+(Apache Kafka), passa por **janelas**, **tolerancia a atraso** e **replay**, e
+termina num **alerta de fraude** que sai em segundos. Tudo roda na sua maquina,
+em Docker, e cabe em **8 GB**.
+
+## O que voce vai aprender
+
+- Filas e logs distribuidos: topicos, particoes, offsets e grupos de consumo;
+- Ordenacao por particao e a escolha da chave;
+- **CDC** com Debezium: mudancas no banco virando eventos;
+- Janelas por **tempo de evento** e **watermark** (dados atrasados);
+- Garantias de entrega, **consumer lag**, **replay** e reprocessamento;
+- Um alerta de fraude em tempo quase real.
+
+## Como a disciplina funciona
+
+- **A trilha** sao 8 etapas, cada uma numa pasta propria sob `trilha/`. Em cada
+  uma voce escreve um pequeno job (um arquivo em `resposta/`) que le o fluxo e
+  grava o resultado no Postgres (schema `stream`).
+- **A prova** e `make conferir e=N`: ela nao olha o seu codigo, olha o resultado,
+  e compara com a conta certa. Como os eventos sao **deterministicos** (os
+  mesmos em qualquer maquina), a conferencia e a mesma para todos.
+- **Os chamados do dia a dia** (o Junior) vem depois da trilha: `make cenarios`.
+
+> **As duas regras da Jornada, desde o comeco:**
+> nenhuma etapa passa so por subir o ambiente (o `conferir` sempre pede algo que
+> voce fez), e os dados saem **iguais** em qualquer maquina (semente fixa,
+> eventos gerados de forma deterministica, nada baixado da internet).
+
+## Pre-requisitos
+
+### Estou no Windows (a maioria da turma)
+
+Siga o guia [Preparando o Windows](./docs/windows.md): instala o WSL2 com
+Ubuntu, o Docker Desktop e o `make`. Depois, volte para ca e trabalhe **dentro do
+terminal do Ubuntu**.
+
+### Estou no Linux ou no Mac
+
+Precisa de **Docker**, **Docker Compose v2** e **make**. Reserve pelo menos
+**6 GB** livres para o Docker (o Kafka pesa). Confira com `make verificar`.
+
+## Comecando em 5 minutos
+
+```bash
+# 1. baixe o repositorio
+git clone https://github.com/sudoers-ai/jornada_dados_streaming.git
+cd jornada_dados_streaming
+
+# 2. confira o terreno (Docker, portas 9620-9622, memoria)
+make verificar
+
+# 3. suba o Kafka, o Postgres e o lab, e prepare os dados
+make subir
+
+# 4. veja onde voce parou
+make status
+```
+
+O `make subir` gera o fluxo canonico em `dados/eventos.jsonl` (600 pedidos,
+sempre os mesmos). Dai em diante, comece pela etapa 1.
+
+## A trilha
+
+| Etapa | Roteiro | Conta na nota? |
+|---|---|---|
+| 1. A fila e o log | [01_fila_e_log](./trilha/01_fila_e_log/README.md) | sim |
+| 2. Ordem e particao | [02_ordem_e_particao](./trilha/02_ordem_e_particao/README.md) | sim |
+| 3. CDC: o banco virando eventos | [03_cdc](./trilha/03_cdc/README.md) | sim |
+| 4. Janelas por tempo de evento | [04_janelas](./trilha/04_janelas/README.md) | sim |
+| 5. Dados atrasados e watermark | [05_dados_atrasados](./trilha/05_dados_atrasados/README.md) | sim |
+| 6. Entrega e atraso de consumo | [06_entrega_e_lag](./trilha/06_entrega_e_lag/README.md) | extra |
+| 7. Replay e reprocessamento | [07_replay](./trilha/07_replay/README.md) | extra |
+| 8. O alerta de fraude | [08_alerta_de_fraude](./trilha/08_alerta_de_fraude/README.md) | sim |
+
+As etapas 6 e 7 sao **extras**: nao entram na nota, mas preparam o alerta da
+etapa 8. O [checklist do aluno](./docs/checklist.md) acompanha tudo.
+
+## Onde eu parei? Fiz certo?
+
+- `make status` — os servicos e o que ja foi feito em cada etapa;
+- `make conferir e=N` — confere a etapa N, item por item;
+- `make gabarito e=N` — travou? roda por voce o job de referencia da etapa.
+
+## Chamados do dia a dia
+
+Depois da trilha, voce vira Junior e recebe chamados: alguem da Liga relata um
+problema, sem dizer a causa.
+
+```bash
+make cenarios          # a lista
+make cenario c=j1      # abre o primeiro
+make conferir c=j1     # resolvi?
+make dica c=j1         # travei
+```
+
+## O que subiu
+
+| Servico | O que e | Porta |
+|---|---|---|
+| `kafka` | Apache Kafka (KRaft, um no) — o log de eventos | 9620 |
+| `postgres` | o banco da loja (origem do CDC) e o destino dos resultados | 9621 |
+| `lab` | Python com confluent-kafka — onde o seu codigo roda | — |
+| `connect` | Kafka Connect + Debezium (so a etapa 3; `make cdc`) | 9622 |
+
+## Recursos complementares
+
+O curso [do Transacional ao Big Data](https://www.youtube.com/watch?v=ynrL9EMXX5A&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT)
+acompanha a Jornada em video. Para esta disciplina:
+
+- [Aula 18 - Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=39) (etapa 1)
+- [Aula 15 - Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=36) (etapa 1)
+- [DBRE - Aula 23: WAL e streaming, ler o log para fazer CDC](https://www.youtube.com/watch?v=lddXcbE1zPs&list=PLJduK3kNxbUY&index=23) (etapa 3)
+
+Deixe seu like e comentario nos videos: ajuda e incentiva o trabalho da Liga.
+
+## Comandos do dia a dia
+
+A lista inteira: `make ajuda`. Os detalhes em [docs/comandos.md](./docs/comandos.md).
+
+## Licenca
+
+Material da Liga Sudoers para a Jornada de Dados. Uso educacional.
+
+---
+
+# ➡️ Comece em [trilha/01_fila_e_log/README.md](./trilha/01_fila_e_log/README.md)
