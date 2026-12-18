@@ -17,3 +17,11 @@
 
 Não mexa em `chamados.lote_batch`: ele e so a foto de ontem. O alerta tem que
 olhar o fluxo todo (os eventos em `dados/eventos.jsonl`).
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Streaming de Dados](https://www.youtube.com/shorts/4Sd3pMO16Ak) — corte rápido
+<!-- videos:fim -->

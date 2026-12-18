@@ -52,3 +52,9 @@ da meta (<= 10s). Esse e o resultado que a diretoria pediu.
 # 🏁 Trilha completa
 
 Os chamados do dia a dia (o Junior): `make cenarios`.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Tesla, Web II O  Transformando Informação em Tempo Real!](https://www.youtube.com/shorts/vgyOYsLIjG0) — corte rápido
+<!-- videos:fim -->
