@@ -4,16 +4,16 @@
 
 | | |
 |---|---|
-| **Voce constroi** | `resposta/05_atrasados.py`: a tolerancia a atraso |
+| **Você constroi** | `resposta/05_atrasados.py`: a tolerancia a atraso |
 | **Grava em** | `stream.janela_pontual` e `stream.atrasados` |
 | **Tempo** | ~40 minutos |
 
 ## Por que esta etapa existe
 
-Na etapa 4 voce contou todo mundo no fim, com calma. Em tempo real, voce nao
+Na etapa 4 você contou todo mundo no fim, com calma. Em tempo real, você não
 pode esperar para sempre: em algum momento fecha o minuto e segue. Mas alguns
 eventos chegam **muito atrasados** (um celular que ficou sem sinal). A
-**watermark** e a regra que diz "ate quanto de atraso eu ainda espero": o que
+**watermark** e a regra que diz "até quanto de atraso eu ainda espero": o que
 chega dentro da tolerancia entra na sua janela; o que chega depois e **contado
 a parte**, sem baguncar os numeros ja fechados.
 
@@ -39,7 +39,7 @@ make conferir e=5
 ## Como saber que deu certo
 
 A contagem pontual por minuto bate com o esperado, e o total de atrasados
-tambem (sao os eventos com mais de 120s de atraso). Nenhum evento some: ou
+também (são os eventos com mais de 120s de atraso). Nenhum evento some: ou
 entra na janela, ou e contado a parte.
 
 ## Se deu errado
@@ -47,7 +47,7 @@ entra na janela, ou e contado a parte.
 | O que apareceu | O que fazer |
 |---|---|
 | `nao bate com o esperado` | o atraso e `ts_log - ts_evento`, em segundos; a tolerancia e 120 |
-| atrasados = 0 | voce nao comparou ts_log com ts_evento; nenhum ficou de fora |
+| atrasados = 0 | você não comparou ts_log com ts_evento; nenhum ficou de fora |
 
 ## Antes de seguir
 

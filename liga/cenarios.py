@@ -16,7 +16,7 @@ Cada chamado e uma pasta em cenarios/<c>/:
     cenario.py            abrir(), desfazer() e conferir(aberto_em), que devolve [(ok, texto)].
                           Recusa("...") quando falta um pre-requisito.
 
-O repositorio nao sabe de moedas: o relogio e as moedas sao do app (Jornada).
+O repositório não sabe de tokens: o relógio e os tokens de conhecimento são do app (Jornada).
 O estado fica em .cenarios.json (fora do git). Os chamados criam o problema no
 schema chamados do Postgres (e, quando precisam, em topicos com prefixo chamados.).
 """

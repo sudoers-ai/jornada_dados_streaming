@@ -6,7 +6,7 @@
 > que o de verdade, e alguns minutos aparecem inflados. O Kafka reentregou
 > mensagens que o job ja tinha lido, e o `chamados/j3.py` contou de novo.
 
-**Esta resolvido quando:** `chamados.total_j3` e a contagem por minuto `chamados.contagem_j3` batem com o movimento real (um pedido conta uma vez), e o lote de entrada nao foi alterado.
+**Esta resolvido quando:** `chamados.total_j3` e a contagem por minuto `chamados.contagem_j3` batem com o movimento real (um pedido conta uma vez), e o lote de entrada não foi alterado.
 
 ## Como resolver
 

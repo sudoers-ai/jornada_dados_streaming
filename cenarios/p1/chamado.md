@@ -1,4 +1,4 @@
-# Dois relatorios do mesmo dia nao batem
+# Dois relatorios do mesmo dia não batem
 
 **De:** Beto, do painel de operacoes
 
@@ -8,7 +8,7 @@
 > os relatorios e mexeu na configuracao semana passada. O script que monta os
 > dois relatorios e o `chamados/p1.py`. Da para descobrir o que houve?
 
-**Esta resolvido quando:** cada relatorio (o painel e o da diretoria) conta o **fluxo inteiro** de pedidos, e o topico particionado nao foi alterado.
+**Esta resolvido quando:** cada relatorio (o painel e o da diretoria) conta o **fluxo inteiro** de pedidos, e o topico particionado não foi alterado.
 
 ## Como resolver
 
@@ -17,4 +17,4 @@
 3. Corrija o `chamados/p1.py` e rode de novo.
 4. Confira: `make conferir c=p1`
 
-Nao mexa em `chamados.particoes`: e o topico como ele chega. O conserto e na forma como os relatorios consomem.
+Não mexa em `chamados.particoes`: e o topico como ele chega. O conserto e na forma como os relatorios consomem.

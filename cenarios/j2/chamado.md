@@ -4,9 +4,9 @@
 
 > O painel ficou fora ontem a tarde. Quando voltou hoje, o grafico de pedidos
 > por minuto comeca do meio do dia: a manha inteira sumiu do painel. Mas os
-> pedidos da manha aconteceram! O codigo do painel e o `chamados/j2.py`.
+> pedidos da manha aconteceram! O código do painel e o `chamados/j2.py`.
 
-**Esta resolvido quando:** `chamados.contagem_j2` tem a contagem por minuto do **fluxo inteiro** (a manha de volta), e o offset salvo nao foi alterado.
+**Esta resolvido quando:** `chamados.contagem_j2` tem a contagem por minuto do **fluxo inteiro** (a manha de volta), e o offset salvo não foi alterado.
 
 ## Como resolver
 

@@ -127,7 +127,7 @@ testar-logica: ## (manutencao) prova o gerador e a logica de referencia, SEM Doc
 	@python3 tests/testar_logica.py
 
 testar-docs: ## (manutencao) confere links e comandos make da documentacao, SEM Docker
-	@python3 tests/testar_docs.py
+	@python3 tests/conferir_docs.py
 
 testar-trilha: ## (manutencao) roda os jobs de referencia (solucoes/), em ordem, e confere
 	@bash scripts/esperar.sh

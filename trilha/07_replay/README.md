@@ -1,17 +1,17 @@
 # 7. Replay e reprocessamento
 
-> ⬅️ [README principal](../../README.md) · Etapa 7 de 8 · **extra** (nao conta na nota, mas prepara o alerta)
+> ⬅️ [README principal](../../README.md) · Etapa 7 de 8 · **extra** (não conta na nota, mas prepara o alerta)
 
 | | |
 |---|---|
-| **Voce constroi** | `resposta/07_replay.py`: o reprocessamento com a regra corrigida |
+| **Você constroi** | `resposta/07_replay.py`: o reprocessamento com a regra corrigida |
 | **Grava em** | `stream.replay` |
 | **Tempo** | ~40 minutos |
 
 ## Por que esta etapa existe
 
 A regra de fraude estava errada a semana toda: so olhava o valor, e alto demais
-(acima de R$ 5.000), entao quase nada disparava. Corrigida a regra, nao basta
+(acima de R$ 5.000), entao quase nada disparava. Corrigida a regra, não basta
 valer **dali para a frente**: e preciso **refazer o historico inteiro**. Como o
 Kafka guarda o log, da para **voltar ao inicio** (reposicionar o offset) e
 reprocessar tudo com a regra nova. Isso e o **replay**.
@@ -47,8 +47,8 @@ historico e encontra todas as rajadas. A conferencia compara os dois.
 
 | O que apareceu | O que fazer |
 |---|---|
-| `antes` e `depois` iguais | voce usou a mesma regra nas duas fases |
-| `depois` nao bate | o replay nao leu o historico inteiro: leia do inicio |
+| `antes` e `depois` iguais | você usou a mesma regra nas duas fases |
+| `depois` não bate | o replay não leu o historico inteiro: leia do inicio |
 
 ## Antes de seguir
 

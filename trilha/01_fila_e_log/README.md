@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Voce constroi** | `resposta/01_fila.py`: um produtor e dois grupos de consumo |
+| **Você constroi** | `resposta/01_fila.py`: um produtor e dois grupos de consumo |
 | **Grava em** | `stream.topico` e `stream.leitura` (no Postgres) |
 | **Tempo** | ~40 minutos |
 
@@ -33,7 +33,7 @@ o painel e o antifraude podem ler os mesmos pedidos sem um atrapalhar o outro.
 make status
 ```
 
-Tem que dizer **3 de 3 prontos** (`kafka`, `postgres`, `lab`). Se nao disser: `make subir`.
+Tem que dizer **3 de 3 prontos** (`kafka`, `postgres`, `lab`). Se não disser: `make subir`.
 
 ### 2. Conheca os eventos
 
@@ -49,7 +49,7 @@ Cada evento tem `id_pedido`, `id_cliente`, `uf`, `valor_centavos`, `ts_evento`
 
 ### 3. As ferramentas
 
-Voce nao fala com o Kafka no osso: o modulo `liga.kafka_util` tem os atalhos.
+Você não fala com o Kafka no osso: o modulo `liga.kafka_util` tem os atalhos.
 
 ```python
 from liga import kafka_util as k
@@ -95,9 +95,9 @@ inicio do topico (use `offset="earliest"`, ja o padrao do `consumir`).
 
 | O que apareceu | O que fazer |
 |---|---|
-| `nada gravado em stream` | voce rodou `resposta/01_fila.py`? (`make rodar f=...`) |
-| um grupo leu menos de 600 | o grupo nao leu do inicio; recrie o topico (`limpar=True`) e use `earliest` |
-| `UNKNOWN_TOPIC_OR_PART` | o topico nao existe: `criar_topico` antes de produzir |
+| `nada gravado em stream` | você rodou `resposta/01_fila.py`? (`make rodar f=...`) |
+| um grupo leu menos de 600 | o grupo não leu do inicio; recrie o topico (`limpar=True`) e use `earliest` |
+| `UNKNOWN_TOPIC_OR_PART` | o topico não existe: `criar_topico` antes de produzir |
 
 Mais casos no [FAQ](../../docs/faq.md).
 
