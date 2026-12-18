@@ -2,7 +2,7 @@
 
 > ⬅️ [README principal](../README.md)
 
-Marque cada item **so depois de ver a evidencia**. `make status` mostra onde voce
+Marque cada item **so depois de ver a evidencia**. `make status` mostra onde você
 parou; `make conferir e=N` confere a etapa N.
 
 ### 0) Ambiente

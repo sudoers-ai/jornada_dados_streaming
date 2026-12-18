@@ -30,9 +30,9 @@ Abra o **Ubuntu** (menu Iniciar) e rode:
 sudo apt update && sudo apt install -y make git
 ```
 
-## Passo 4 — Baixar o repositorio no lugar certo
+## Passo 4 — Baixar o repositório no lugar certo
 
-**Importante:** trabalhe dentro do sistema de arquivos do Linux (`~/`), nao em
+**Importante:** trabalhe dentro do sistema de arquivos do Linux (`~/`), não em
 `/mnt/c/...` (la o Docker fica lento).
 
 ```bash
@@ -44,7 +44,7 @@ make verificar
 
 ## Dicas para o dia a dia no Windows
 
-- Abra sempre o terminal do **Ubuntu**, nao o PowerShell, para rodar `make`.
+- Abra sempre o terminal do **Ubuntu**, não o PowerShell, para rodar `make`.
 - O Docker Desktop precisa estar aberto antes de `make subir`.
 - Para editar os arquivos, use o VS Code com a extensao **WSL** (`code .` dentro
   da pasta abre o editor ja conectado ao Ubuntu).
@@ -53,7 +53,7 @@ make verificar
 
 | O que aparece | O que fazer |
 |---|---|
-| `make: command not found` | voce esta no PowerShell; abra o **Ubuntu**. Ou rode o Passo 3 |
+| `make: command not found` | você esta no PowerShell; abra o **Ubuntu**. Ou rode o Passo 3 |
 | `docker: command not found` | o Docker Desktop esta fechado, ou a WSL Integration esta desligada (Passo 2) |
 | o Kafka reinicia sozinho | pouca memoria: aumente em Docker Desktop > Settings > Resources |
-| tudo muito lento | o repositorio esta em `/mnt/c`; mova para `~/` (Passo 4) |
+| tudo muito lento | o repositório esta em `/mnt/c`; mova para `~/` (Passo 4) |

@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Voce constroi** | `resposta/03_cdc.py`: o Debezium ligado e o estado reconstruido |
+| **Você constroi** | `resposta/03_cdc.py`: o Debezium ligado e o estado reconstruido |
 | **Grava em** | `stream.cdc_ops` e `stream.cdc_estado` |
 | **Precisa de** | `make cdc` (sobe o Kafka Connect + Debezium) |
 | **Tempo** | ~50 minutos |
@@ -23,7 +23,7 @@ aplicacao precisarem saber. A ferramenta e o **Debezium**.
 
 ### 1. Suba o Connect
 
-O Kafka Connect e pesado (uma JVM), por isso ele so sobe quando voce pede:
+O Kafka Connect e pesado (uma JVM), por isso ele so sobe quando você pede:
 
 ```bash
 make cdc

@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Voce constroi** | `resposta/02_ordem.py`: a leitura em ordem por cliente |
+| **Você constroi** | `resposta/02_ordem.py`: a leitura em ordem por cliente |
 | **Grava em** | `stream.ordem` |
 | **Tempo** | ~30 minutos |
 
@@ -15,13 +15,13 @@ ordem **dentro de uma particao**. A particao de cada evento sai da sua
 **chave**: mesma chave, mesma particao, ordem preservada.
 
 Se a chave for o `id_cliente`, todos os eventos de um cliente caem na mesma
-particao e sao lidos na ordem em que entraram no log. Se a chave for errada
+particao e são lidos na ordem em que entraram no log. Se a chave for errada
 (ou nenhuma), os eventos de um cliente se espalham pelas particoes, e quem le
-os ve **embaralhados** — e a historia daquele cliente fica fora de ordem.
+os ve **embaralhados** — e a história daquele cliente fica fora de ordem.
 
 ## Passo a passo
 
-Voce ja publicou `pedidos` com `key=str(e["id_cliente"])` na etapa 1. Agora
+Você ja publicou `pedidos` com `key=str(e["id_cliente"])` na etapa 1. Agora
 **leia** o topico e reconstrua, para cada cliente, a sequencia dos seus pedidos
 na ordem em que foram lidos.
 
@@ -49,14 +49,14 @@ make conferir e=2
 ## Como saber que deu certo
 
 A conferencia tem a ordem certa de cada cliente (a ordem do log). Se algum
-cliente vier fora de ordem, a chave do topico nao e o `id_cliente`: volte a
+cliente vier fora de ordem, a chave do topico não e o `id_cliente`: volte a
 etapa 1 e publique com `key=str(e["id_cliente"])`.
 
 ## Se deu errado
 
 | O que apareceu | O que fazer |
 |---|---|
-| `cliente(s) fora de ordem` | a chave nao e o id_cliente; recrie o topico na etapa 1 |
+| `cliente(s) fora de ordem` | a chave não e o id_cliente; recrie o topico na etapa 1 |
 | `nada gravado em stream` | rode `resposta/02_ordem.py` |
 
 ## Antes de seguir

@@ -1,10 +1,10 @@
 # 6. Entrega e atraso de consumo
 
-> ⬅️ [README principal](../../README.md) · Etapa 6 de 8 · **extra** (nao conta na nota, mas prepara o replay)
+> ⬅️ [README principal](../../README.md) · Etapa 6 de 8 · **extra** (não conta na nota, mas prepara o replay)
 
 | | |
 |---|---|
-| **Voce constroi** | `resposta/06_entrega.py`: consumo que aguenta a queda do job |
+| **Você constroi** | `resposta/06_entrega.py`: consumo que aguenta a queda do job |
 | **Grava em** | `stream.consumo_firme` |
 | **Tempo** | ~45 minutos |
 
@@ -14,7 +14,7 @@ Um job de streaming cai — sempre cai. O que acontece com os eventos que ele
 estava processando? Se ele confirmar (commit) o offset **antes** de gravar,
 perde eventos. Se gravar duas vezes a mesma coisa quando reinicia, duplica. O
 caminho firme: **confirmar o offset so depois de gravar**, e **gravar de forma
-idempotente** (a mesma mensagem duas vezes nao vira duas linhas). Assim, depois
+idempotente** (a mesma mensagem duas vezes não vira duas linhas). Assim, depois
 da queda, nada se perde e nada duplica, e o **lag** (quantos eventos faltam
 consumir) volta a zero.
 
@@ -25,8 +25,8 @@ Crie **`resposta/06_entrega.py`** que:
 1. consome `pedidos` num grupo seu, **sem auto-commit**, gravando cada
    `id_pedido` em `stream.processados(id_pedido int PRIMARY KEY)` com
    `ON CONFLICT DO NOTHING` (idempotente);
-2. simula uma **queda**: para no meio sem confirmar o ultimo lote, e retoma do
-   ultimo offset confirmado;
+2. simula uma **queda**: para no meio sem confirmar o último lote, e retoma do
+   último offset confirmado;
 3. ao fim, mede e grava `stream.consumo_firme(total int, duplicados int, lag int)`:
    `total` = linhas distintas processadas, `duplicados` = 0, `lag` = soma do
    lag nas particoes (fim da particao menos offset confirmado).
@@ -46,8 +46,8 @@ duplicou, e o consumo alcançou o fim do topico.
 | O que apareceu | O que fazer |
 |---|---|
 | `total` menor que 600 | o commit veio antes da gravacao: confirme o offset DEPOIS de gravar |
-| `duplicados` > 0 | a gravacao nao e idempotente: use a chave id_pedido e ON CONFLICT |
-| `lag` > 0 | sobrou evento sem consumir: rode de novo ate zerar |
+| `duplicados` > 0 | a gravacao não e idempotente: use a chave id_pedido e ON CONFLICT |
+| `lag` > 0 | sobrou evento sem consumir: rode de novo até zerar |
 
 ## Antes de seguir
 

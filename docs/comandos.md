@@ -10,7 +10,7 @@ Todo `make` e um atalho para um `docker compose`. A lista inteira: `make ajuda`.
 |---|---|
 | `make verificar` | confere Docker, portas (9620-9622) e memoria antes de subir |
 | `make subir` | sobe o Kafka, o Postgres e o lab, e gera os dados |
-| `make cdc` | sobe tambem o Kafka Connect + Debezium (so a etapa 3) |
+| `make cdc` | sobe também o Kafka Connect + Debezium (so a etapa 3) |
 | `make status` | onde eu parei? servicos e placar |
 | `make derruba` | para os containers (mantem os dados) |
 | `make limpar` | apaga os volumes do Kafka e do Postgres |
@@ -34,7 +34,7 @@ Todo `make` e um atalho para um `docker compose`. A lista inteira: `make ajuda`.
 | `make conferir e=N` | confere a etapa N |
 | `make conferir c=j1` | confere um chamado |
 | `make progresso` | o placar da trilha |
-| `make gabarito e=N` | roda por voce o job de referencia da etapa |
+| `make gabarito e=N` | roda por você o job de referencia da etapa |
 
 ## Chamados
 

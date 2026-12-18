@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Voce constroi** | `resposta/04_janelas.py`: pedidos por minuto, pela hora do evento |
+| **Você constroi** | `resposta/04_janelas.py`: pedidos por minuto, pela hora do evento |
 | **Grava em** | `stream.janela` |
 | **Tempo** | ~40 minutos |
 
@@ -42,15 +42,15 @@ make conferir e=4
 ## Como saber que deu certo
 
 A soma tem que dar 600, e a contagem por minuto tem que bater com a hora do
-evento. Se voce contou por `ts_log`, a conferencia avisa: os minutos vao
-bater com a hora de chegada, nao com a do evento.
+evento. Se você contou por `ts_log`, a conferencia avisa: os minutos vao
+bater com a hora de chegada, não com a do evento.
 
 ## Se deu errado
 
 | O que apareceu | O que fazer |
 |---|---|
 | `contou pela hora de CHEGADA` | troque `ts_log` por `ts_evento` |
-| a soma nao da 600 | voce filtrou algo; conte todos os eventos |
+| a soma não da 600 | você filtrou algo; conte todos os eventos |
 
 ## Antes de seguir
 

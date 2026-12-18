@@ -3,7 +3,7 @@
 > ⬅️ [README principal](../README.md)
 
 Terminou a trilha? Estes desafios vao alem do passo a passo. Escolha pelo seu
-nivel. Eles nao tem conferencia automatica: valem como estudo e conversa com o
+nível. Eles não tem conferencia automatica: valem como estudo e conversa com o
 professor.
 
 ## Para firmar
@@ -16,7 +16,7 @@ professor.
 ## Para ir alem
 
 - **Spark Structured Streaming.** Refaca a etapa 4 (janelas) com o Spark lendo o
-  topico `pedidos`, em modo local. Compare o codigo e o peso com o consumidor em
+  topico `pedidos`, em modo local. Compare o código e o peso com o consumidor em
   Python. (O ambiente foi desenhado para caber em 8 GB sem o Spark; rode-o so se
   a sua maquina tiver folga.)
 - **Exactly-once de verdade.** Use transacoes do Kafka no job da etapa 6 e
@@ -24,5 +24,5 @@ professor.
 - **Alerta pelo canal.** Em vez de gravar no Postgres, publique o alerta da
   etapa 8 num topico `alertas` e consuma com um segundo programa.
 
-Os **chamados do dia a dia** (Junior, Pleno e Senior) sao a continuacao natural:
+Os **chamados do dia a dia** (Junior, Pleno e Senior) são a continuacao natural:
 `make cenarios`.

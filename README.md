@@ -1,14 +1,16 @@
 # Liga Sudoers — Streaming (Real-Time Data Engineering)
 
+<!-- JORNADA_NOME: pendente -->
+
 > A fraude e descoberta no dia seguinte. A diretoria quer o alerta em segundos.
 
-Nesta disciplina voce monta, do zero, um pipeline de eventos em tempo quase
+Nesta disciplina você monta, do zero, um pipeline de eventos em tempo quase
 real para o e-commerce da Liga Sudoers: o pedido entra num **log distribuido**
 (Apache Kafka), passa por **janelas**, **tolerancia a atraso** e **replay**, e
 termina num **alerta de fraude** que sai em segundos. Tudo roda na sua maquina,
 em Docker, e cabe em **8 GB**.
 
-## O que voce vai aprender
+## O que você vai aprender
 
 - Filas e logs distribuidos: topicos, particoes, offsets e grupos de consumo;
 - Ordenacao por particao e a escolha da chave;
@@ -19,17 +21,17 @@ em Docker, e cabe em **8 GB**.
 
 ## Como a disciplina funciona
 
-- **A trilha** sao 8 etapas, cada uma numa pasta propria sob `trilha/`. Em cada
-  uma voce escreve um pequeno job (um arquivo em `resposta/`) que le o fluxo e
+- **A trilha** são 8 etapas, cada uma numa pasta propria sob `trilha/`. Em cada
+  uma você escreve um pequeno job (um arquivo em `resposta/`) que le o fluxo e
   grava o resultado no Postgres (schema `stream`).
-- **A prova** e `make conferir e=N`: ela nao olha o seu codigo, olha o resultado,
-  e compara com a conta certa. Como os eventos sao **deterministicos** (os
+- **A prova** e `make conferir e=N`: ela não olha o seu código, olha o resultado,
+  e compara com a conta certa. Como os eventos são **deterministicos** (os
   mesmos em qualquer maquina), a conferencia e a mesma para todos.
 - **Os chamados do dia a dia** (o Junior) vem depois da trilha: `make cenarios`.
 
 > **As duas regras da Jornada, desde o comeco:**
 > nenhuma etapa passa so por subir o ambiente (o `conferir` sempre pede algo que
-> voce fez), e os dados saem **iguais** em qualquer maquina (semente fixa,
+> você fez), e os dados saem **iguais** em qualquer maquina (semente fixa,
 > eventos gerados de forma deterministica, nada baixado da internet).
 
 ## Instalar
@@ -96,18 +98,18 @@ sempre os mesmos). Dai em diante, comece pela etapa 1.
 | 7. Replay e reprocessamento | [07_replay](./trilha/07_replay/README.md) | extra |
 | 8. O alerta de fraude | [08_alerta_de_fraude](./trilha/08_alerta_de_fraude/README.md) | sim |
 
-As etapas 6 e 7 sao **extras**: nao entram na nota, mas preparam o alerta da
+As etapas 6 e 7 são **extras**: não entram na nota, mas preparam o alerta da
 etapa 8. O [checklist do aluno](./docs/checklist.md) acompanha tudo.
 
 ## Onde eu parei? Fiz certo?
 
 - `make status` — os servicos e o que ja foi feito em cada etapa;
 - `make conferir e=N` — confere a etapa N, item por item;
-- `make gabarito e=N` — travou? roda por voce o job de referencia da etapa.
+- `make gabarito e=N` — travou? roda por você o job de referencia da etapa.
 
 ## Chamados do dia a dia
 
-Depois da trilha, voce vira Junior e recebe chamados: alguem da Liga relata um
+Depois da trilha, você vira Junior e recebe chamados: alguem da Liga relata um
 problema, sem dizer a causa.
 
 ```bash
@@ -123,19 +125,19 @@ make dica c=j1         # travei
 |---|---|---|
 | `kafka` | Apache Kafka (KRaft, um no) — o log de eventos | 9620 |
 | `postgres` | o banco da loja (origem do CDC) e o destino dos resultados | 9621 |
-| `lab` | imagem `liga-base` da familia (confluent-kafka) — onde o seu codigo roda | — |
+| `lab` | imagem `liga-base` da familia (confluent-kafka) — onde o seu código roda | — |
 | `connect` | Kafka Connect + Debezium (so a etapa 3; `make cdc`) | 9622 |
 
 ## Recursos complementares
 
 O curso [do Transacional ao Big Data](https://www.youtube.com/watch?v=ynrL9EMXX5A&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT)
-acompanha a Jornada em video. Para esta disciplina:
+acompanha a Jornada em vídeo. Para esta disciplina:
 
 - [Aula 18 - Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=39) (etapa 1)
 - [Aula 15 - Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=36) (etapa 1)
 - [DBRE - Aula 23: WAL e streaming, ler o log para fazer CDC](https://www.youtube.com/watch?v=lddXcbE1zPs&list=PLJduK3kNxbUY&index=23) (etapa 3)
 
-Deixe seu like e comentario nos videos: ajuda e incentiva o trabalho da Liga.
+Deixe seu like e comentario nos vídeos: ajuda e incentiva o trabalho da Liga.
 
 ## Comandos do dia a dia
 
