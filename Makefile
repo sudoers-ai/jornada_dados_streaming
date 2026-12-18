@@ -162,6 +162,7 @@ testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem nada
 
 testar-com-solucao: subir ## (prova privada) aplica as solucoes: aprovam, e as erradas reprovam (SOLUCOES=<pasta>)
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
+	@test -d "$(SOLUCOES)" || { echo "  A pasta das solucoes nao existe: $(SOLUCOES)"; exit 1; }
 	@$(DC) --profile cdc up -d
 	@bash scripts/esperar.sh cdc
 	@rm -rf solucoes; cp -r "$(SOLUCOES)" solucoes
