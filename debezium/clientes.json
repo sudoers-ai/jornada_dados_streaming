@@ -11,6 +11,8 @@
     "table.include.list": "loja.clientes",
     "plugin.name": "pgoutput",
     "snapshot.mode": "never",
+    "topic.creation.default.replication.factor": "1",
+    "topic.creation.default.partitions": "1",
     "tombstones.on.delete": "false",
     "key.converter": "org.apache.kafka.connect.json.JsonConverter",
     "key.converter.schemas.enable": "false",
