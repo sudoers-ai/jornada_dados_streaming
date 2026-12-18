@@ -1,6 +1,6 @@
 # O painel voltou e pulou os pedidos da manha
 
-**De:** Beto, do painel de operacoes
+**De:** Paulo, da Logística
 
 > O painel ficou fora ontem a tarde. Quando voltou hoje, o grafico de pedidos
 > por minuto comeca do meio do dia: a manha inteira sumiu do painel. Mas os

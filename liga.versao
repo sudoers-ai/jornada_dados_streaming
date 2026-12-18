@@ -1,0 +1,10 @@
+# Versao da familia de imagens e do momento dos dados da Liga Sudoers.
+# Arquivo versionado, sem segredo. Lido pelo Makefile (include liga.mk), que
+# exporta estas variaveis para o docker compose.
+#
+#   FAMILIA   o ciclo de imagens (ghcr.io/sudoers-ai/liga-*:${FAMILIA})
+#   MOMENTO   o momento congelado dos dados (ghcr.io/sudoers-ai/liga-dados:${MOMENTO})
+#
+# Dentro de um ciclo, Python, bibliotecas e motores nao mudam.
+FAMILIA=2027.1
+MOMENTO=v1-padrao-2026-09

@@ -1,6 +1,6 @@
 # Dois relatorios do mesmo dia nao batem
 
-**De:** Beto, do painel de operacoes
+**De:** Paulo, da Logística
 
 > O meu painel diz que entraram uns 380 pedidos hoje, mas o relatorio que a
 > diretoria recebe fala em 212. E o mesmo dia, o mesmo topico 'pedidos'. Nenhum

@@ -48,7 +48,7 @@ services:
     networks: [streaming_net]
 
   postgres:
-    image: postgres:16
+    image: pgvector/pgvector:pg16
     container_name: streaming_postgres
     command:
       - postgres
