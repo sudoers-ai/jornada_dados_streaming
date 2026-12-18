@@ -15,6 +15,18 @@ DC    := docker compose
 LAB   := $(DC) exec -T lab
 PY    := $(DC) exec -T lab python
 
+# as pecas comuns da familia (imagens + momento): instalar, atualizar,
+# restaurar-momento, conferir-momento, liga-momento-instalado.
+# Esta disciplina NAO guarda o momento no banco: ele chega imutavel pela
+# imagem liga-dados num volume (/momento) e o gerador de eventos so o le.
+# Por isso o "banco" do liga.mk aponta para o servico liga-dados e o momento
+# e lido/conferido por liga.momento (dentro do lab).
+LIGA_SERVICO_BANCO := liga-dados
+LIGA_VOLUME_BANCO  := momento
+LIGA_CMD_MOMENTO   := $(DC) exec -T lab python -m liga.momento qual
+LIGA_CMD_CONFERIR  := $(DC) exec -T lab python -m liga.momento conferir
+include liga.mk
+
 export UID := $(shell id -u)
 export GID := $(shell id -g)
 
@@ -22,9 +34,10 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_KAFKA PORTA_POSTGRES PORTA_CONNECT
 
-.PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico cdc \
+.PHONY: ajuda verificar instalar subir carregar status derruba limpar logs consertar diagnostico cdc \
         shell psql topicos conferir progresso gabarito rodar \
-        cenario dica cenarios testar-trilha testar-cenarios testar-logica testar-docs
+        cenario dica cenarios testar-trilha testar-cenarios testar-logica testar-docs \
+        testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -42,8 +55,8 @@ ajuda:  ## mostra esta ajuda
 verificar:   ## confere Docker, portas e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
-subir:       ## sobe o Kafka, o Postgres e o lab, e prepara os dados
-	$(DC) up -d --build
+subir: .liga.lock liga-aviso ## sobe o Kafka, o Postgres e o lab, e prepara os dados
+	$(DC) up -d
 	@echo "aguardando os containers ficarem prontos..."
 	@bash scripts/esperar.sh
 	@$(LAB) bash carga/carregar.sh
@@ -55,7 +68,7 @@ subir:       ## sobe o Kafka, o Postgres e o lab, e prepara os dados
 cdc:         ## sobe tambem o Kafka Connect + Debezium (so a etapa 3 precisa)
 	$(DC) --profile cdc up -d
 	@bash scripts/esperar.sh cdc
-	@echo "  Kafka Connect no ar: http://localhost:$$${PORTA_CONNECT:-9622}/connectors"
+	@echo "  Kafka Connect no ar: http://localhost:$${PORTA_CONNECT:-9622}/connectors"
 
 carregar:    ## (re)gera os dados deterministicos (dados/eventos.jsonl)
 	@bash scripts/esperar.sh
@@ -126,8 +139,10 @@ cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 testar-logica: ## (manutencao) prova o gerador e a logica de referencia, SEM Docker
 	@python3 tests/testar_logica.py
 
-testar-docs: ## (manutencao) confere links e comandos make da documentacao, SEM Docker
+testar-docs: ## (manutencao) sentinela da familia + links e comandos make da documentacao
+	@python3 checar_familia.py
 	@python3 tests/conferir_docs.py
+	@$(MAKE) --no-print-directory conferir-videos
 
 testar-trilha: ## (manutencao) roda os jobs de referencia (solucoes/), em ordem, e confere
 	@bash scripts/esperar.sh
@@ -137,3 +152,19 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 	@bash scripts/esperar.sh
 	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
 	@$(PY) tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
+
+# -------------------------------------------------------- provas (publico/privado)
+testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem nada feito + docs
+	@bash scripts/esperar.sh
+	@$(PY) tests/testar_trilha.py --so-reprova
+	@$(PY) tests/testar_cenarios.py
+	@$(MAKE) --no-print-directory testar-docs
+
+testar-com-solucao: subir ## (prova privada) aplica as solucoes: aprovam, e as erradas reprovam (SOLUCOES=<pasta>)
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
+	@test -d "$(SOLUCOES)" || { echo "  A pasta das solucoes nao existe: $(SOLUCOES)"; exit 1; }
+	@$(DC) --profile cdc up -d
+	@bash scripts/esperar.sh cdc
+	@rm -rf solucoes; cp -r "$(SOLUCOES)" solucoes
+	@$(PY) tests/testar_trilha.py; r=$$?; [ $$r = 0 ] || { rm -rf solucoes; exit $$r; }
+	@$(PY) tests/testar_cenarios.py --solucoes solucoes/cenarios; r=$$?; rm -rf solucoes; exit $$r

@@ -1,6 +1,0 @@
-# O cliente oficial do Kafka (nao precisa de JVM no lado do Python).
-confluent-kafka==2.6.1
-psycopg2-binary==2.9.10
-# o mesmo numpy dos outros repositorios da Jornada: o gerador de eventos usa
-numpy==2.1.3
-requests==2.32.3

@@ -33,7 +33,7 @@ no schema `chamados` do Postgres, a partir dos eventos deterministicos (`dados/e
 | Chamado | Título | De |
 |---|---|---|
 | `j1` | O alerta de fraude chega com horas de atraso | Marta, do antifraude |
-| `j2` | O painel voltou e pulou os pedidos da manhã | Beto, do painel de operações |
+| `j2` | O painel voltou e pulou os pedidos da manhã | Paulo, da Logística |
 | `j3` | O total de pedidos no painel está maior que o real | Diego, da Engenharia de Dados |
 
 ## Os três do Pleno
@@ -44,8 +44,8 @@ do chamado não foi adulterada.
 
 | Chamado | Título | De |
 |---|---|---|
-| `p1` | Dois relatórios do mesmo dia não batem | Beto, do painel de operações |
-| `p2` | O relatório por minuto perde pedido e some com os atrasados | Carla, do time de dados |
+| `p1` | Dois relatórios do mesmo dia não batem | Paulo, da Logística |
+| `p2` | O relatório por minuto perde pedido e some com os atrasados | Bianca, de Dados & BI |
 | `p3` | O histórico do cliente aparece fora de ordem | Diego, da Engenharia de Dados |
 
 ## Os três do Sênior
@@ -56,8 +56,8 @@ pede uma decisão de projeto. A conferência refaz a conta e exige a entrada int
 | Chamado | Título | De |
 |---|---|---|
 | `s1` | O replay dobrou os alertas de fraude | Marta, do antifraude |
-| `s2` | O total do dia encolhe toda vez que o job reinicia | Rui, da plataforma |
-| `s3` | O mesmo cliente aparece com duas cidades | Nina, do cadastro |
+| `s2` | O total do dia encolhe toda vez que o job reinicia | Mariana, da Plataforma de Dados |
+| `s3` | O mesmo cliente aparece com duas cidades | Diego, da Engenharia de Dados |
 
 ## Testar
 

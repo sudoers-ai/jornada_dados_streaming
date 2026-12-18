@@ -25,7 +25,22 @@ from liga.etapas import ETAPAS                                   # noqa: E402
 PASTA_SOL = os.getenv("GABARITO_DIR", os.path.join(RAIZ, "solucoes"))
 
 
+def so_reprova():
+    """Prova publica: num ambiente limpo, a prova de CADA etapa REPROVA (ninguem
+    fez nada ainda). Nao roda job nem precisa das solucoes privadas."""
+    for n, nome, _, _ in ETAPAS:
+        if conferiu(n):
+            print("%sXX a etapa %d (%s) passa sem nada feito%s" % (R, n, nome, F))
+            return 1
+        print("%sOK etapa %d reprova sem nada feito (%s)%s" % (V, n, nome, F), flush=True)
+    print()
+    print("%sOK todas as etapas reprovam no ambiente limpo.%s" % (V, F))
+    return 0
+
+
 def main():
+    if "--so-reprova" in sys.argv:
+        return so_reprova()
     so = None
     if "--so" in sys.argv:
         so = int(sys.argv[sys.argv.index("--so") + 1])

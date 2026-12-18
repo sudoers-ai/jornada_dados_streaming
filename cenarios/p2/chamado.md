@@ -1,6 +1,6 @@
 # O relatorio por minuto perde pedido e some com os atrasados
 
-**De:** Carla, do time de dados
+**De:** Bianca, de Dados & BI
 
 > O relatorio de pedidos por minuto esta com menos pedido do que o banco: alguns
 > minutos aparecem vazios e o total não fecha com os 600 do dia. Quando eu olho os

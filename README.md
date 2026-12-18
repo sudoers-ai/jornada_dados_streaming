@@ -34,6 +34,20 @@ em Docker, e cabe em **8 GB**.
 > você fez), e os dados saem **iguais** em qualquer maquina (semente fixa,
 > eventos gerados de forma deterministica, nada baixado da internet).
 
+## Instalar
+
+Voce vai precisar do Docker aberto. So isso.
+
+1. `make instalar` — baixa as ferramentas prontas da Jornada (so na primeira
+   vez; depois fica guardado no seu computador).
+2. `make subir` — liga tudo e deixa o ambiente pronto com os dados da Liga.
+
+Pronto. Comece pela primeira pasta da trilha.
+
+Dica: se um dia aparecer "ha versao nova", e porque a Jornada melhorou as
+ferramentas. Enquanto voce estiver no meio de um desafio, nada muda. Quando
+quiser atualizar, feche os desafios abertos e rode `make atualizar`.
+
 ## Pre-requisitos
 
 ### Estou no Windows (a maioria da turma)
@@ -45,7 +59,8 @@ terminal do Ubuntu**.
 ### Estou no Linux ou no Mac
 
 Precisa de **Docker**, **Docker Compose v2** e **make**. Reserve pelo menos
-**6 GB** livres para o Docker (o Kafka pesa). Confira com `make verificar`.
+**6 GB** de RAM e **~6 GB** de disco para o Docker (as imagens da familia e o
+Kafka pesam). Confira com `make verificar`.
 
 ## Comecando em 5 minutos
 
@@ -57,10 +72,13 @@ cd jornada_dados_streaming
 # 2. confira o terreno (Docker, portas 9620-9622, memoria)
 make verificar
 
-# 3. suba o Kafka, o Postgres e o lab, e prepare os dados
+# 3. baixe as imagens da familia da Jornada (so na primeira vez)
+make instalar
+
+# 4. suba o Kafka, o Postgres e o lab, e prepare os dados
 make subir
 
-# 4. veja onde voce parou
+# 5. veja onde voce parou
 make status
 ```
 
@@ -107,17 +125,39 @@ make dica c=j1         # travei
 |---|---|---|
 | `kafka` | Apache Kafka (KRaft, um no) — o log de eventos | 9620 |
 | `postgres` | o banco da loja (origem do CDC) e o destino dos resultados | 9621 |
-| `lab` | Python com confluent-kafka — onde o seu código roda | — |
+| `lab` | imagem `liga-base` da familia (confluent-kafka) — onde o seu código roda | — |
 | `connect` | Kafka Connect + Debezium (so a etapa 3; `make cdc`) | 9622 |
 
 ## Recursos complementares
 
-O curso [do Transacional ao Big Data](https://www.youtube.com/watch?v=ynrL9EMXX5A&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT)
-acompanha a Jornada em vídeo. Para esta disciplina:
+As aulas do canal [@TalkSudoers](https://www.youtube.com/@TalkSudoers) acompanham a Jornada em
+vídeo. Cada etapa mostra as aulas da sua; aqui ficam os cortes de apoio e as aulas para aprofundar.
 
-- [Aula 18 - Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=39) (etapa 1)
-- [Aula 15 - Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=36) (etapa 1)
-- [DBRE - Aula 23: WAL e streaming, ler o log para fazer CDC](https://www.youtube.com/watch?v=lddXcbE1zPs&list=PLJduK3kNxbUY&index=23) (etapa 3)
+<!-- videos:inicio apoio -->
+## 📚 Material de apoio
+
+Cortes rápidos sobre streaming e tempo real.
+
+**Streaming e tempo real**
+
+- [Streaming de Dados](https://www.youtube.com/shorts/4Sd3pMO16Ak)
+- [Tesla, Web II O  Transformando Informação em Tempo Real!](https://www.youtube.com/shorts/vgyOYsLIjG0)
+- [Processamento Distribuído  A Nova Locomotiva da Humanidade](https://www.youtube.com/shorts/o0Tqy5DgRT0)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas mais longas, para quem quer ir além da trilha.
+
+**Eventos e tempo real**
+
+- [Aula 18 -  Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ)
+
+**O curso do Transacional ao Big Data**
+
+- [Aula 01 - do Transacional ao Big Data - Introdução](https://www.youtube.com/watch?v=ynrL9EMXX5A)
+<!-- videos:fim aprofundar -->
 
 Deixe seu like e comentario nos vídeos: ajuda e incentiva o trabalho da Liga.
 

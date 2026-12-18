@@ -5,7 +5,7 @@ from liga.cenarios import Recusa
 from liga.fluxo import alertas_fraude
 from liga.pg import conexao
 
-CORTE = "2026-09-01T07:30:00"
+CORTE = "2026-09-01T07:00:00"
 
 
 def _eventos():

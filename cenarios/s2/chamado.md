@@ -1,6 +1,6 @@
 # O total do dia encolhe toda vez que o job reinicia
 
-**De:** Rui, da plataforma
+**De:** Mariana, da Plataforma de Dados
 
 > O consumidor de pedidos cai de vez em quando (deploy, falta de memoria, o de
 > sempre) e reinicia sozinho. O problema e que, depois de reiniciar, o total do

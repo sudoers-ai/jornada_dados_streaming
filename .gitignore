@@ -10,6 +10,9 @@ dados/
 # a sua resposta de cada etapa (so sua)
 resposta/
 
+# o estado da familia/momento instalado nesta maquina (nao versionado)
+.liga.lock
+
 # chamados do dia a dia: o estado e os arquivos do aluno
 .cenarios.json
 chamados/

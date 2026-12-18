@@ -2,7 +2,7 @@
 """
 Chamado p1: dois relatorios contam os pedidos do fluxo.
 
-O painel (Beto) e a diretoria leem o mesmo topico 'pedidos' (3 particoes) e
+O painel (Paulo) e a diretoria leem o mesmo topico 'pedidos' (3 particoes) e
 contam os pedidos do dia. Rode:
 
     make rodar f=chamados/p1.py

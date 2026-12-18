@@ -17,7 +17,11 @@ banco** (um cadastro novo, uma cidade corrigida, um cliente removido). O
 cada `INSERT`, `UPDATE` e `DELETE` em um evento no Kafka, sem o banco nem a
 aplicacao precisarem saber. A ferramenta e o **Debezium**.
 
-> 📺 **Para a aula** (~12 min): [DBRE - Aula 23: WAL e streaming — ler o log para fazer CDC](https://www.youtube.com/watch?v=lddXcbE1zPs&list=PLJduK3kNxbUY&index=23)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [DBRE com PostgreSQL | Aula 23 – Durabilidade, WAL e streaming: ler o log para fazer CDC](https://www.youtube.com/watch?v=lddXcbE1zPs)
+<!-- videos:fim -->
 
 ## Passo a passo
 

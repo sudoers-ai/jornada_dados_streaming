@@ -1,6 +1,6 @@
 # O mesmo cliente aparece com duas cidades
 
-**De:** Nina, do cadastro
+**De:** Diego, da Engenharia de Dados
 
 > No painel de clientes, um cliente que mudou para Guarulhos ainda aparece como
 > São Paulo, e dois clientes que a gente apagou voltaram a aparecer. A gente usa o
