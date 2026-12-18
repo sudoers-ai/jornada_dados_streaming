@@ -32,6 +32,20 @@ em Docker, e cabe em **8 GB**.
 > voce fez), e os dados saem **iguais** em qualquer maquina (semente fixa,
 > eventos gerados de forma deterministica, nada baixado da internet).
 
+## Instalar
+
+Voce vai precisar do Docker aberto. So isso.
+
+1. `make instalar` — baixa as ferramentas prontas da Jornada (so na primeira
+   vez; depois fica guardado no seu computador).
+2. `make subir` — liga tudo e deixa o ambiente pronto com os dados da Liga.
+
+Pronto. Comece pela primeira pasta da trilha.
+
+Dica: se um dia aparecer "ha versao nova", e porque a Jornada melhorou as
+ferramentas. Enquanto voce estiver no meio de um desafio, nada muda. Quando
+quiser atualizar, feche os desafios abertos e rode `make atualizar`.
+
 ## Pre-requisitos
 
 ### Estou no Windows (a maioria da turma)
@@ -43,7 +57,8 @@ terminal do Ubuntu**.
 ### Estou no Linux ou no Mac
 
 Precisa de **Docker**, **Docker Compose v2** e **make**. Reserve pelo menos
-**6 GB** livres para o Docker (o Kafka pesa). Confira com `make verificar`.
+**6 GB** de RAM e **~6 GB** de disco para o Docker (as imagens da familia e o
+Kafka pesam). Confira com `make verificar`.
 
 ## Comecando em 5 minutos
 
@@ -55,10 +70,13 @@ cd jornada_dados_streaming
 # 2. confira o terreno (Docker, portas 9620-9622, memoria)
 make verificar
 
-# 3. suba o Kafka, o Postgres e o lab, e prepare os dados
+# 3. baixe as imagens da familia da Jornada (so na primeira vez)
+make instalar
+
+# 4. suba o Kafka, o Postgres e o lab, e prepare os dados
 make subir
 
-# 4. veja onde voce parou
+# 5. veja onde voce parou
 make status
 ```
 
@@ -105,7 +123,7 @@ make dica c=j1         # travei
 |---|---|---|
 | `kafka` | Apache Kafka (KRaft, um no) — o log de eventos | 9620 |
 | `postgres` | o banco da loja (origem do CDC) e o destino dos resultados | 9621 |
-| `lab` | Python com confluent-kafka — onde o seu codigo roda | — |
+| `lab` | imagem `liga-base` da familia (confluent-kafka) — onde o seu codigo roda | — |
 | `connect` | Kafka Connect + Debezium (so a etapa 3; `make cdc`) | 9622 |
 
 ## Recursos complementares

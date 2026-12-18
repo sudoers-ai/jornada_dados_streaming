@@ -1,19 +1,30 @@
 # ==========================================================================
 # Liga Sudoers - Streaming (Real-Time Data Engineering)
 #
+#   liga-dados imagem SO de dados: entrega o MOMENTO congelado da Liga num
+#              volume e encerra (os pedidos da loja viram o fluxo de eventos)
 #   kafka      o log distribuido (Apache Kafka em modo KRaft, um no so)
 #   postgres   o banco da loja (origem do CDC) e o destino dos resultados (schema stream)
-#   lab        Python com confluent-kafka: onde o seu produtor e consumidor rodam
+#   lab        imagem liga-base da familia (confluent-kafka + psycopg2): onde o
+#              seu produtor e consumidor rodam
 #   connect    Kafka Connect + Debezium (SO a etapa 3 precisa; sobe com: make cdc)
 #
-# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
-# As portas so ficam visiveis na sua maquina (127.0.0.1). Portas 9620-9622.
+# As imagens vem da FAMILIA da Jornada, travadas em liga.versao. Nada sai para
+# a internet. As portas so ficam visiveis na sua maquina (127.0.0.1). Portas 9620-9622.
 # Cabe em 8 GB: o Kafka roda com heap de 512 MB; o Connect (pesado) so sobe
 # quando a etapa de CDC pede.
 # ==========================================================================
 name: jornada_dados_streaming
 
 services:
+
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    container_name: streaming_dados
+    # popula o volume 'momento' com o conteudo da imagem e encerra
+    command: ["true"]
+    volumes:
+      - momento:/momento
 
   kafka:
     image: apache/kafka:3.9.0
@@ -76,13 +87,15 @@ services:
     networks: [streaming_net]
 
   lab:
-    build: ./lab
-    image: jornada_dados_streaming/lab
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA}
     container_name: streaming_lab
     user: "${UID:-1000}:${GID:-1000}"
     environment:
       TZ: America/Sao_Paulo
+      HOME: /tmp
       PYTHONPATH: /app
+      MOMENTO: ${MOMENTO}
+      LIGA_MOMENTO_DIR: /momento
       KAFKA_BOOTSTRAP: kafka:9092
       PGHOST: postgres
       PGPORT: "5432"
@@ -92,9 +105,12 @@ services:
       CONNECT_URL: http://connect:8083
     volumes:
       - ./:/app
+      - momento:/momento:ro
     working_dir: /app
     command: ["sleep", "infinity"]
     depends_on:
+      liga-dados:
+        condition: service_completed_successfully
       kafka:
         condition: service_healthy
       postgres:
@@ -107,7 +123,7 @@ services:
     networks: [streaming_net]
 
   connect:
-    image: debezium/connect:2.7.3.Final
+    image: quay.io/debezium/connect:2.7.3.Final
     container_name: streaming_connect
     profiles: [cdc]
     environment:
@@ -144,5 +160,6 @@ networks:
     name: jornada_dados_streaming_net
 
 volumes:
+  momento:
   kafkadata:
   pgdata:
