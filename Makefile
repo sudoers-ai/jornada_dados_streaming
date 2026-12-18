@@ -142,6 +142,7 @@ testar-logica: ## (manutencao) prova o gerador e a logica de referencia, SEM Doc
 testar-docs: ## (manutencao) sentinela da familia + links e comandos make da documentacao
 	@python3 checar_familia.py
 	@python3 tests/conferir_docs.py
+	@$(MAKE) --no-print-directory conferir-videos
 
 testar-trilha: ## (manutencao) roda os jobs de referencia (solucoes/), em ordem, e confere
 	@bash scripts/esperar.sh

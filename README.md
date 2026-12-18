@@ -130,12 +130,34 @@ make dica c=j1         # travei
 
 ## Recursos complementares
 
-O curso [do Transacional ao Big Data](https://www.youtube.com/watch?v=ynrL9EMXX5A&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT)
-acompanha a Jornada em vídeo. Para esta disciplina:
+As aulas do canal [@TalkSudoers](https://www.youtube.com/@TalkSudoers) acompanham a Jornada em
+vídeo. Cada etapa mostra as aulas da sua; aqui ficam os cortes de apoio e as aulas para aprofundar.
 
-- [Aula 18 - Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=39) (etapa 1)
-- [Aula 15 - Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=36) (etapa 1)
-- [DBRE - Aula 23: WAL e streaming, ler o log para fazer CDC](https://www.youtube.com/watch?v=lddXcbE1zPs&list=PLJduK3kNxbUY&index=23) (etapa 3)
+<!-- videos:inicio apoio -->
+## 📚 Material de apoio
+
+Cortes rápidos sobre streaming e tempo real.
+
+**Streaming e tempo real**
+
+- [Streaming de Dados](https://www.youtube.com/shorts/4Sd3pMO16Ak)
+- [Tesla, Web II O  Transformando Informação em Tempo Real!](https://www.youtube.com/shorts/vgyOYsLIjG0)
+- [Processamento Distribuído  A Nova Locomotiva da Humanidade](https://www.youtube.com/shorts/o0Tqy5DgRT0)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas mais longas, para quem quer ir além da trilha.
+
+**Eventos e tempo real**
+
+- [Aula 18 -  Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ)
+
+**O curso do Transacional ao Big Data**
+
+- [Aula 01 - do Transacional ao Big Data - Introdução](https://www.youtube.com/watch?v=ynrL9EMXX5A)
+<!-- videos:fim aprofundar -->
 
 Deixe seu like e comentario nos vídeos: ajuda e incentiva o trabalho da Liga.
 

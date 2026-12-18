@@ -20,10 +20,11 @@ Esse log e o Apache Kafka. Um **topico** e um fluxo de eventos (aqui, o topico
 `pedidos`). Cada **grupo de consumo** le o topico inteiro no seu proprio ritmo:
 o painel e o antifraude podem ler os mesmos pedidos sem um atrapalhar o outro.
 
-> 📺 **Para a aula** (~20 min):
->
-> - [Aula 18 - Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=39)
-> - [Aula 15 - Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=36)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Aula 13 - Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc)
+<!-- videos:fim -->
 
 ## Passo a passo
 
