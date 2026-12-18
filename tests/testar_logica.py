@@ -61,6 +61,8 @@ def main():
 
     print()
     print("Conferencia (julgar) reprova o errado e aprova o certo")
+    _pc = fluxo.por_cliente(a)
+    _c_mult = next(c for c in _pc if len(_pc[c]) >= 2)   # um cliente com 2+ pedidos
     certo = {
         1: {"total_topico": 600, "grupos": {"g1": 600, "g2": 600}},
         2: {"por_cliente": fluxo.por_cliente(a)},
@@ -74,7 +76,7 @@ def main():
     }
     errado = {
         1: {"total_topico": 600, "grupos": {"g1": 600}},
-        2: {"por_cliente": {**fluxo.por_cliente(a), 7: list(reversed(fluxo.por_cliente(a)[7]))}},
+        2: {"por_cliente": {**_pc, _c_mult: list(reversed(_pc[_c_mult]))}},
         3: {"ops": ops, "estado": {1: "Cidade Errada"}},
         4: {"por_minuto": fluxo.contagem_por_minuto(a, por="ts_log")},
         5: {"pontual_por_minuto": fluxo.contagem_por_minuto(a), "atrasados": 0},

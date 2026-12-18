@@ -48,7 +48,7 @@ do chamado nao foi adulterada.
 | | A causa escondida | O que o `abrir()` faz | Resolvido quando |
 |---|---|---|---|
 | `p1` | o painel e o relatorio da diretoria estao no MESMO grupo de consumo, entao o Kafka divide as particoes entre eles e nenhum ve o fluxo inteiro | cria `chamados.particoes` com os 600 pedidos repartidos em 3 particoes (por `id_cliente % 3`) | cada relatorio, no seu proprio grupo, leu os 600 pedidos |
-| `p2` | a janela fecha sem tolerancia (watermark 0) e descarta todo pedido que nao chegou no mesmo segundo do evento | cria `chamados.chegadas` com o atraso real de cada um dos 600 pedidos | a janela conta quem chegou dentro de 120s pela hora do evento, e so os 54 fora da tolerancia ficam a parte |
+| `p2` | a janela fecha sem tolerancia (watermark 0) e descarta todo pedido que nao chegou no mesmo segundo do evento | cria `chamados.chegadas` com o atraso real de cada um dos 600 pedidos | a janela conta quem chegou dentro de 120s pela hora do evento, e so os 58 fora da tolerancia ficam a parte |
 | `p3` | a chave de particao e a `uf`, entao os pedidos de um cliente se espalham por particoes e sao lidos fora de ordem | cria `chamados.log_p3` com os 600 eventos na ordem do log | os pedidos de cada cliente voltam a ordem do log (a chave passa a ser o `id_cliente`) |
 
 E reprova quem resolve estragando: espalhar os pedidos na tabela de particoes para
