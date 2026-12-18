@@ -161,7 +161,8 @@ testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem nada
 
 testar-com-solucao: subir ## (prova privada) aplica as solucoes: aprovam, e as erradas reprovam (SOLUCOES=<pasta>)
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
-	@bash scripts/esperar.sh
+	@$(DC) --profile cdc up -d
+	@bash scripts/esperar.sh cdc
 	@rm -rf solucoes; cp -r "$(SOLUCOES)" solucoes
 	@$(PY) tests/testar_trilha.py; r=$$?; [ $$r = 0 ] || { rm -rf solucoes; exit $$r; }
-	@$(PY) tests/testar_cenarios.py --solucoes solucoes; r=$$?; rm -rf solucoes; exit $$r
+	@$(PY) tests/testar_cenarios.py --solucoes solucoes/cenarios; r=$$?; rm -rf solucoes; exit $$r
