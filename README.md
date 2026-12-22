@@ -89,6 +89,8 @@ make status
 
 É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
+Já baixou em outra pasta e ainda não clicou em **Instalar**? Mova a pasta do curso para `~/jornada` e recarregue a página. Se já clicou, peça ajuda na Recepção da Liga antes de mover.
+
 O `make subir` gera o fluxo canonico em `dados/eventos.jsonl` (600 pedidos,
 sempre os mesmos). Dai em diante, comece pela etapa 1.
 
