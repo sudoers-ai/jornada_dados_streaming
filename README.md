@@ -1,6 +1,7 @@
 # Liga Sudoers — Streaming (Real-Time Data Engineering)
 
-<!-- JORNADA_NOME: pendente -->
+> 🗺️ **Na Jornada, este curso é «A fraude descoberta tarde demais».** Você monta o fluxo de eventos em tempo quase real, com janelas e replay, para que o alerta de fraude saia em segundos.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_streaming) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
 
 > A fraude e descoberta no dia seguinte. A diretoria quer o alerta em segundos.
 
