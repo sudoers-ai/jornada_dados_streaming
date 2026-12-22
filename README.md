@@ -65,8 +65,12 @@ Kafka pesam). Confira com `make verificar`.
 
 ## Comecando em 5 minutos
 
+Digite uma linha de cada vez:
+
 ```bash
 # 1. baixe o repositorio
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_dados_streaming.git
 cd jornada_dados_streaming
 
@@ -82,6 +86,10 @@ make subir
 # 5. veja onde voce parou
 make status
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
+
+Já baixou em outra pasta e ainda não clicou em **Instalar**? No terminal, crie a pasta com `mkdir -p ~/jornada`, mova o curso com `mv ~/jornada_dados_streaming ~/jornada/` (se você baixou em outro lugar, troque `~/jornada_dados_streaming` por ele) e recarregue a página. Se já clicou, peça ajuda na Recepção da Liga antes de mover.
 
 O `make subir` gera o fluxo canonico em `dados/eventos.jsonl` (600 pedidos,
 sempre os mesmos). Dai em diante, comece pela etapa 1.
