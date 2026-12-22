@@ -35,7 +35,7 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 export PORTA_KAFKA PORTA_POSTGRES PORTA_CONNECT
 
 .PHONY: ajuda verificar instalar subir carregar status derruba limpar logs consertar diagnostico cdc \
-        shell psql topicos conferir progresso gabarito rodar \
+        shell psql topicos conferir progresso rodar \
         cenario dica cenarios testar-trilha testar-cenarios testar-logica testar-docs \
         testar-sem-solucao testar-com-solucao
 
@@ -117,11 +117,6 @@ progresso:   ## o seu placar: o que ja esta pronto na trilha
 	@bash scripts/esperar.sh
 	@$(PY) -m liga.progresso
 
-gabarito:    ## roda por voce o job de referencia de uma etapa (make gabarito e=4)
-	@test -n "$(e)" || (echo "uso: make gabarito e=<numero da etapa>" && exit 1)
-	@bash scripts/esperar.sh
-	@$(PY) -m liga.gabarito $(e)
-
 # ---------------------------------------------------------- chamados do dia a dia
 cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
 	@test -n "$(c)" || (echo "uso: make cenario c=j1   (c=0 desfaz os abertos; a lista: make cenarios)" && exit 1)
@@ -166,5 +161,5 @@ testar-com-solucao: subir ## (prova privada) aplica as solucoes: aprovam, e as e
 	@$(DC) --profile cdc up -d
 	@bash scripts/esperar.sh cdc
 	@rm -rf solucoes; cp -r "$(SOLUCOES)" solucoes
-	@$(PY) tests/testar_trilha.py; r=$$?; [ $$r = 0 ] || { rm -rf solucoes; exit $$r; }
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(PY) tests/testar_trilha.py; r=$$?; [ $$r = 0 ] || { rm -rf solucoes; exit $$r; }
 	@$(PY) tests/testar_cenarios.py --solucoes solucoes/cenarios; r=$$?; rm -rf solucoes; exit $$r
