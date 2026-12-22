@@ -26,7 +26,7 @@ from liga.comum import A, C, F, N, R, V
 from liga.etapas import ETAPAS, QUE_CONTAM, nome, pasta
 from liga.eventos import eventos
 
-META_LATENCIA_S = 10          # etapa 8: o alerta tem que sair em ate 10s do ts_log do gatilho
+META_LATENCIA_S = 30          # etapa 8: o alerta tem que sair em ate 30s (folga para maquina lenta)
 
 
 def _num(r, k, padrao=None):

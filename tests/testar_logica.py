@@ -89,11 +89,17 @@ def main():
         checar("etapa %d: reprova a resposta errada" % n, not ok(cf.julgar(n, errado[n])))
         checar("etapa %d: reprova quando nao ha nada" % n, not ok(cf.julgar(n, None)))
 
+    # etapa 8: a meta tem folga para uma maquina lenta, sem virar vale-tudo
+    lenta = {"alertas": certo[8]["alertas"], "latencia_max_s": 25}
+    checar("etapa 8: aprova o alerta de uma maquina lenta (25 s)", ok(cf.julgar(8, lenta)))
+    checar("etapa 8: reprova acima da meta (31 s)",
+           not ok(cf.julgar(8, {**lenta, "latencia_max_s": 31})))
+
     print()
     if falhas:
         print("%sXX %d verificacao(oes) falharam.%s" % (R, len(falhas), F))
         return 1
-    print("%sOK logica e gerador consistentes (%d verificacoes).%s" % (V, 11 + 24, F))
+    print("%sOK logica e gerador consistentes (%d verificacoes).%s" % (V, 11 + 26, F))
     return 0
 
 

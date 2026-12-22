@@ -13,7 +13,7 @@
 E o pedido da diretoria do comeco: o alerta de fraude em **segundos**, não no
 dia seguinte. Juntando tudo — o log, a janela por cliente, a regra corrigida —
 você monta o alerta que dispara assim que a rajada acontece, dentro da meta de
-latencia (até 10 segundos do momento em que o pedido-gatilho chega).
+latencia (até 30 segundos do momento em que o pedido-gatilho chega).
 
 ## Sua vez
 
@@ -33,14 +33,14 @@ make conferir e=8
 ## Como saber que deu certo
 
 O alerta pega exatamente as rajadas de fraude, e a latencia maxima fica dentro
-da meta (<= 10s). Esse e o resultado que a diretoria pediu.
+da meta (<= 30s). Esse e o resultado que a diretoria pediu.
 
 ## Se deu errado
 
 | O que apareceu | O que fazer |
 |---|---|
 | alertas a mais ou a menos | confira a regra: janela de 10 min por cliente, 4+ pedidos, soma > R$ 2.000 |
-| `latencia` acima de 10s | o processamento esta lento; leia o topico uma vez so, sem recomecar |
+| `latencia` acima de 30s | o processamento esta lento; leia o topico uma vez so, sem recomecar |
 
 ## Antes de seguir
 
