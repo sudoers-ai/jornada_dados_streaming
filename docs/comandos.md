@@ -34,7 +34,6 @@ Todo `make` e um atalho para um `docker compose`. A lista inteira: `make ajuda`.
 | `make conferir e=N` | confere a etapa N |
 | `make conferir c=j1` | confere um chamado |
 | `make progresso` | o placar da trilha |
-| `make gabarito e=N` | roda por você o job de referencia da etapa |
 
 ## Chamados
 

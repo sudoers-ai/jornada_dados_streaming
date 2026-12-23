@@ -114,7 +114,8 @@ etapa 8. O [checklist do aluno](./docs/checklist.md) acompanha tudo.
 
 - `make status` — os servicos e o que ja foi feito em cada etapa;
 - `make conferir e=N` — confere a etapa N, item por item;
-- `make gabarito e=N` — travou? roda por você o job de referencia da etapa.
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## Chamados do dia a dia
 

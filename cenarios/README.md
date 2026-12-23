@@ -20,7 +20,7 @@ no schema `chamados` do Postgres, a partir dos eventos deterministicos (`dados/e
 
 ## As regras
 
-* **Nenhum atalho resolve.** O `make gabarito` e o `make carregar` não fecham chamado.
+* **Nenhum atalho resolve.** O `make carregar` não fecha chamado.
 * **So vale com o chamado aberto:** sem o `make cenario`, o `make conferir c=` reprova.
 * **A conferencia refaz a conta:** compara o que o seu script gravou em `chamados.*` com a
   referencia (`liga.fluxo`), e checa que a entrada do chamado não foi adulterada.
